@@ -14,10 +14,7 @@ func EvaluateTechnicianAssignmentsDoNotOverlap(ctx Context) (Result, error) {
 	}
 	conflicts := []string{}
 	for i := range ctx.ExistingIDs {
-		startsAfterExisting := ctx.StartsAt.After(ctx.ExistingEnds[i])
-		endsBeforeExisting := ctx.EndsAt.Before(ctx.ExistingStarts[i])
-		nonOverlapping := startsAfterExisting || endsBeforeExisting
-		if nonOverlapping {
+		if overlap(ctx.StartsAt, ctx.EndsAt, ctx.ExistingStarts[i], ctx.ExistingEnds[i]) {
 			conflicts = append(conflicts, ctx.ExistingIDs[i])
 		}
 	}
